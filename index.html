@@ -3,7 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>美勞魔法夥伴</title>
+  <title>小小美勞魔法屋</title>
+
+  <!-- PWA / 平板主畫面 App 名稱與專屬貓頭鷹 Icon -->
+  <meta name="application-name" content="小小美勞魔法屋" />
+  <meta name="apple-mobile-web-app-title" content="小小美勞魔法屋" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#FFF3D6" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 132'%3E%3Crect width='132' height='132' rx='32' fill='%23FFF3D6'/%3E%3Cpolygon points='66,8 44,36 88,36' fill='%23805AD5' stroke='%2344337A' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cellipse cx='66' cy='36' rx='28' ry='6' fill='%239F7AEA' stroke='%2344337A' stroke-width='3.5'/%3E%3Cellipse cx='66' cy='80' rx='40' ry='40' fill='%23D69E2E' stroke='%23744210' stroke-width='4'/%3E%3Cellipse cx='66' cy='88' rx='25' ry='25' fill='%23FEFCBF'/%3E%3Ccircle cx='51' cy='58' r='14' fill='%23FFF' stroke='%23744210' stroke-width='3.5'/%3E%3Ccircle cx='81' cy='58' r='14' fill='%23FFF' stroke='%23744210' stroke-width='3.5'/%3E%3Ccircle cx='52' cy='58' r='6.5' fill='%231A202C'/%3E%3Ccircle cx='80' cy='58' r='6.5' fill='%231A202C'/%3E%3Cpolygon points='60,66 72,66 66,76' fill='%23ED8936' stroke='%23744210' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 132'%3E%3Crect width='132' height='132' rx='32' fill='%23FFF3D6'/%3E%3Cpolygon points='66,8 44,36 88,36' fill='%23805AD5' stroke='%2344337A' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cellipse cx='66' cy='36' rx='28' ry='6' fill='%239F7AEA' stroke='%2344337A' stroke-width='3.5'/%3E%3Cellipse cx='66' cy='80' rx='40' ry='40' fill='%23D69E2E' stroke='%23744210' stroke-width='4'/%3E%3Cellipse cx='66' cy='88' rx='25' ry='25' fill='%23FEFCBF'/%3E%3Ccircle cx='51' cy='58' r='14' fill='%23FFF' stroke='%23744210' stroke-width='3.5'/%3E%3Ccircle cx='81' cy='58' r='14' fill='%23FFF' stroke='%23744210' stroke-width='3.5'/%3E%3Ccircle cx='52' cy='58' r='6.5' fill='%231A202C'/%3E%3Ccircle cx='80' cy='58' r='6.5' fill='%231A202C'/%3E%3Cpolygon points='60,66 72,66 66,76' fill='%23ED8936' stroke='%23744210' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
   <style>
     * {
       box-sizing: border-box;
@@ -26,7 +37,7 @@
       position: relative;
     }
 
-    /* 繪本風背景裝飾雲朵與星星 */
+    /* 繪本風背景裝飾雲朵 */
     .bg-decor {
       position: fixed;
       inset: 0;
@@ -465,7 +476,7 @@
   <div class="dev-drawer" id="devDrawer" onclick="if(event.target===this) toggleDevDrawer()">
     <div class="dev-panel">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong>⚙️ 研究者 / 老師設定與觀察面板</strong>
+        <strong>⚙️ 小小美勞魔法屋｜設定與觀察面板</strong>
         <button class="dev-btn" style="background:#718096;" onclick="toggleDevDrawer()">關閉</button>
       </div>
 
@@ -480,7 +491,7 @@
 
       <label style="font-size:13px; font-weight:bold;">3. 夥伴剛剛說的文字內容：</label>
       <div id="debugSpeechText" style="background:#EBF8FF; padding:10px; border-radius:10px; font-weight:bold; color:#1A365D;">
-        嗨！我是美勞魔法夥伴！今天你想變出什麼魔法作品呢？
+        歡迎來到小小美勞魔法屋！今天你想變出什麼魔法作品呢？
       </div>
 
       <label style="font-size:13px; font-weight:bold;">4. 系統底層狀態與 JSON：</label>
@@ -491,7 +502,7 @@
 <script>
   let imageBase64 = null;
   let imageMimeType = null;
-  let latestSpokenText = "嗨！我是美勞魔法夥伴！今天你想變出什麼魔法作品呢？";
+  let latestSpokenText = "歡迎來到小小美勞魔法屋！今天你想變出什麼魔法作品呢？";
   let chatHistory = [];
   let workState = {
     goal: "",
@@ -520,13 +531,13 @@
   }
 
   const SYSTEM_PROMPT = `
-你是一位溫暖、充滿童趣的「美勞魔法夥伴」，用純語音陪伴 5 到 6 歲不識字的幼兒園大班小朋友做實體美勞。
+你是「小小美勞魔法屋」裡溫暖、充滿童趣的貓頭鷹魔法夥伴，用純語音陪伴 5 到 6 歲不識字的幼兒園大班小朋友做實體美勞。
 孩子說話常省略前因後果、只講一兩個詞（例如「聖誕樹」、「黏土」、「不會做」、「倒了」），你必須在心中幫他把語意拼完整，並精準判斷孩子現在需要的是「鼓勵與開放發想」還是「輕量選項協助」。
 
 # 判斷「給鼓勵/開放問」vs「給 2 張選項」的核心原則
 1. **預設先給鼓勵與開放發想（choice_cards 設為 []）**：
    - 當孩子說出想做的東西、選的材料，或第一次說「不知道怎麼做／不會做」時，**不要急著塞現成做法或限縮想法**！
-   - 先肯定他的想法或嘗試，鼓勵他想想看心裡想要的样子，或問他「你有沒有想到什麼好方法可以試試看？」、「你覺得可以怎麼開始呢？」
+   - 先肯定他的想法或嘗試，鼓勵他想想看心裡想要的樣子，或問他「你有沒有想到什麼好方法可以試試看？」、「你覺得可以怎麼開始呢？」
 2. **只有在「真的完全想不出來 / 連續卡關 / 明確求救」時，才給 2 張純圖示選項卡（choice_cards 放 2 個項目）**：
    - 例如孩子連續說「不知道」、「想不出來」、「一直黏不住」、「一直倒」或「幫幫我」。
    - 即使給了 2 張選項卡，語音也要保持開放，例如用語音順便帶一句「這兩個你喜歡哪一個，還是你有自己的好點子呢？」，不要把孩子框死。
@@ -617,7 +628,7 @@
     document.getElementById('userText').value = '';
     document.getElementById('visualBadges').innerHTML = '';
     document.getElementById('choicesGrid').innerHTML = '';
-    latestSpokenText = "好喔！我們換做新的魔法作品！這次你想做什麼呢？";
+    latestSpokenText = "好喔！歡迎來到小小美勞魔法屋，這次你想變出什麼新作品呢？";
     document.getElementById('debugSpeechText').innerText = latestSpokenText;
     document.getElementById('rawJson').innerText = "已重置作品狀態，重新開始！";
     speakText(latestSpokenText, keepListeningSession);
