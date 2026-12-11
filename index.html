@@ -9,7 +9,6 @@
   <meta name="apple-mobile-web-app-title" content="小小美勞魔法屋" />
   <title>小小美勞魔法屋</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23FFF3D6'/%3E%3Cpolygon points='50,12 24,42 76,42' fill='%235C6BC0'/%3E%3Crect x='20' y='39' width='60' height='8' rx='4' fill='%23FFD54F'/%3E%3Ccircle cx='50' cy='62' r='24' fill='%23FFCC80'/%3E%3Ccircle cx='41' cy='58' r='7' fill='%23FFF'/%3E%3Ccircle cx='59' cy='58' r='7' fill='%23FFF'/%3E%3Ccircle cx='41' cy='58' r='3.5' fill='%232C2C2C'/%3E%3Ccircle cx='59' cy='58' r='3.5' fill='%232C2C2C'/%3E%3Cpolygon points='50,62 45,69 55,69' fill='%23FF8A65'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23FFF3D6'/%3E%3Cpolygon points='90,22 44,76 136,76' fill='%235C6BC0'/%3E%3Crect x='36' y='70' width='108' height='14' rx='7' fill='%23FFD54F'/%3E%3Ccircle cx='90' cy='112' r='42' fill='%23FFCC80'/%3E%3Ccircle cx='74' cy='105' r='12' fill='%23FFF'/%3E%3Ccircle cx='106' cy='105' r='12' fill='%23FFF'/%3E%3Ccircle cx='74' cy='105' r='6' fill='%232C2C2C'/%3E%3Ccircle cx='106' cy='105' r='6' fill='%232C2C2C'/%3E%3Cpolygon points='90,112 81,125 99,125' fill='%23FF8A65'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #FFF8EB;
@@ -31,12 +30,16 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
       min-height: 100dvh;
+      overflow-x: hidden;
       background: radial-gradient(circle at top, #FFFDF7 0%, var(--bg) 100%);
       color: var(--ink);
       font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    }
+
+    body {
       display: flex;
       flex-direction: column;
     }
@@ -46,7 +49,8 @@
       align-items: center;
       justify-content: space-between;
       padding: 12px 16px;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .icon-btn {
@@ -54,13 +58,14 @@
       background: var(--card);
       color: var(--ink);
       border-radius: 999px;
+      min-height: 44px;
       padding: 10px 16px;
-      font-size: 16px;
+      font-size: clamp(14px, 2.2vw, 16px);
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       box-shadow: 0 3px 0 var(--border);
       transition: transform 0.12s ease, background 0.15s ease;
     }
@@ -70,13 +75,19 @@
       box-shadow: 0 1px 0 var(--border);
     }
 
+    .icon-btn.confirm-armed {
+      background: #FFF1EC;
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
     .status-pill {
-      font-size: 14px;
-      font-weight: 700;
+      font-size: clamp(13px, 2vw, 15px);
+      font-weight: 800;
       color: var(--muted);
-      background: rgba(255, 255, 255, 0.85);
-      border: 1.5px solid var(--border);
-      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid var(--border);
+      padding: 8px 16px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -94,6 +105,12 @@
       border-color: var(--success);
     }
 
+    .status-pill.thinking {
+      color: var(--ink);
+      background: var(--accent);
+      border-color: #E6B84C;
+    }
+
     @keyframes pulse {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.04); }
@@ -104,25 +121,24 @@
       max-width: 720px;
       width: 100%;
       margin: 0 auto;
-      padding: 8px 18px 24px;
+      padding: 6px 16px 22px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
     .owl-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      margin-top: 4px;
+      gap: 8px;
     }
 
     .owl-svg {
-      width: 168px;
-      height: 168px;
+      width: clamp(132px, 24vw, 168px);
+      height: clamp(132px, 24vw, 168px);
       filter: drop-shadow(0 10px 16px rgba(130, 88, 42, 0.14));
       transition: transform 0.25s ease;
     }
@@ -131,26 +147,36 @@
       animation: bob 0.55s ease-in-out infinite;
     }
 
+    .owl-svg.thinking {
+      animation: tiltThink 1.3s ease-in-out infinite;
+    }
+
     @keyframes bob {
       0%, 100% { transform: translateY(0) rotate(0deg); }
       50% { transform: translateY(-7px) rotate(-2deg); }
+    }
+
+    @keyframes tiltThink {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(5deg); }
     }
 
     .speech-bubble {
       width: 100%;
       background: var(--card);
       border: 3px solid var(--border);
-      border-radius: 28px;
-      padding: 18px 22px;
+      border-radius: 26px;
+      padding: 16px 20px;
       text-align: center;
-      font-size: 24px;
+      font-size: clamp(19px, 3.4vw, 24px);
       line-height: 1.45;
       font-weight: 800;
-      box-shadow: 0 8px 0 rgba(240, 223, 197, 0.7);
-      min-height: 86px;
+      box-shadow: 0 7px 0 rgba(240, 223, 197, 0.7);
+      min-height: 82px;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow-wrap: anywhere;
     }
 
     .photo-preview {
@@ -162,7 +188,7 @@
       border-radius: 20px;
       padding: 8px 12px;
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
     }
 
     .photo-preview.show {
@@ -170,10 +196,11 @@
     }
 
     .photo-preview img {
-      width: 64px;
-      height: 64px;
+      width: 58px;
+      height: 58px;
       object-fit: cover;
-      border-radius: 14px;
+      border-radius: 12px;
+      flex-shrink: 0;
     }
 
     .photo-preview span {
@@ -189,6 +216,7 @@
       color: var(--danger);
       font-weight: 800;
       border-radius: 12px;
+      min-height: 40px;
       padding: 8px 12px;
       cursor: pointer;
       font-size: 14px;
@@ -197,7 +225,7 @@
     .choice-cards {
       display: none;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 14px;
       width: 100%;
     }
 
@@ -208,47 +236,49 @@
     .choice-card {
       background: var(--card);
       border: 3px solid var(--accent);
-      border-radius: 26px;
-      padding: 20px 14px;
+      border-radius: 24px;
+      padding: 16px 12px;
+      min-height: 96px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      box-shadow: 0 7px 0 #F2C14E;
+      gap: 8px;
+      box-shadow: 0 6px 0 #F2C14E;
       transition: transform 0.12s ease, background 0.15s ease;
     }
 
     .choice-card:active {
-      transform: translateY(4px);
+      transform: translateY(3px);
       box-shadow: 0 3px 0 #F2C14E;
       background: #FFF9E6;
     }
 
     .choice-emoji {
-      font-size: 52px;
+      font-size: clamp(36px, 6vw, 48px);
       line-height: 1.1;
     }
 
     .choice-label {
-      font-size: 20px;
+      font-size: clamp(16px, 2.8vw, 20px);
       font-weight: 800;
       color: var(--ink);
     }
 
     .controls {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 16px;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 14px;
       width: 100%;
     }
 
     .big-btn {
       border: none;
-      border-radius: 28px;
-      padding: 22px 16px;
-      font-size: 23px;
+      border-radius: 26px;
+      padding: 18px 14px;
+      min-height: 88px;
+      font-size: clamp(18px, 3vw, 23px);
       font-weight: 900;
       color: #FFFFFF;
       cursor: pointer;
@@ -257,30 +287,35 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.12s ease, filter 0.15s ease;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
-    .big-btn:active {
-      transform: translateY(4px);
+    .big-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .big-btn:active:not(:disabled) {
+      transform: translateY(3px);
     }
 
     .talk-btn {
       background: linear-gradient(180deg, #FF9E5E 0%, var(--primary) 100%);
-      box-shadow: 0 8px 0 var(--primary-dark);
+      box-shadow: 0 7px 0 var(--primary-dark);
     }
 
     .talk-btn.active {
       background: linear-gradient(180deg, #F2846A 0%, var(--danger) 100%);
-      box-shadow: 0 8px 0 #B84A32;
+      box-shadow: 0 7px 0 #B84A32;
     }
 
     .cam-btn {
       background: linear-gradient(180deg, #6EC1F0 0%, var(--secondary) 100%);
-      box-shadow: 0 8px 0 var(--secondary-dark);
+      box-shadow: 0 7px 0 var(--secondary-dark);
     }
 
     .big-btn .emoji {
-      font-size: 38px;
+      font-size: clamp(30px, 5vw, 38px);
       line-height: 1;
     }
 
@@ -338,11 +373,21 @@
       font-family: inherit;
     }
 
+    .diag-box {
+      background: #FFF8EB;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
     .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 10px;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     .btn-secondary {
@@ -372,51 +417,47 @@
       margin: 0;
     }
 
-    @media (max-width: 520px) {
-      .speech-bubble {
-        font-size: 21px;
-        padding: 16px;
+    @media (prefers-reduced-motion: reduce) {
+      .owl-svg.talking,
+      .owl-svg.thinking,
+      .status-pill.listening {
+        animation: none;
       }
-      .big-btn {
-        font-size: 20px;
-        padding: 18px 12px;
+    }
+
+    @media (max-width: 480px) {
+      .controls {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <button id="resetBtn" class="icon-btn" type="button" title="重新開始">🔄 換做別的</button>
-    <div id="statusPill" class="status-pill">準備好囉</div>
+    <button id="resetBtn" class="icon-btn" type="button" title="換做別的">🔄 換做別的</button>
+    <div id="statusPill" class="status-pill" role="status" aria-live="polite">準備好囉</div>
     <button id="settingsBtn" class="icon-btn" type="button" title="設定">⚙️ 設定</button>
   </header>
 
   <main class="stage">
     <div class="owl-wrap">
       <svg id="owlSvg" class="owl-svg" viewBox="0 0 200 200" aria-label="美勞魔法貓頭鷹">
-        <!-- 魔法帽 -->
         <polygon points="100,14 56,74 144,74" fill="#5C6BC0" stroke="#3E4A89" stroke-width="4" stroke-linejoin="round" />
         <rect x="46" y="68" width="108" height="14" rx="7" fill="#FFD166" stroke="#D9A42E" stroke-width="3.5" />
         <circle cx="100" cy="48" r="6" fill="#FFF3B0" />
-        <!-- 身體 -->
         <ellipse cx="100" cy="134" rx="56" ry="52" fill="#FFCC80" stroke="#D89B4E" stroke-width="4" />
         <ellipse cx="100" cy="144" rx="36" ry="32" fill="#FFF3D6" />
-        <!-- 翅膀 -->
         <path d="M46 116 C22 124, 22 156, 48 162" fill="#F4B45F" stroke="#D89B4E" stroke-width="4" stroke-linecap="round" />
         <path d="M154 116 C178 124, 178 156, 152 162" fill="#F4B45F" stroke="#D89B4E" stroke-width="4" stroke-linecap="round" />
-        <!-- 眼睛 -->
         <circle cx="77" cy="108" r="20" fill="#FFFFFF" stroke="#D89B4E" stroke-width="3.5" />
         <circle cx="123" cy="108" r="20" fill="#FFFFFF" stroke="#D89B4E" stroke-width="3.5" />
-        <circle id="leftPupil" cx="77" cy="108" r="9" fill="#2F241D" />
-        <circle id="rightPupil" cx="123" cy="108" r="9" fill="#2F241D" />
+        <circle cx="77" cy="108" r="9" fill="#2F241D" />
+        <circle cx="123" cy="108" r="9" fill="#2F241D" />
         <circle cx="74" cy="104" r="3.5" fill="#FFFFFF" />
         <circle cx="120" cy="104" r="3.5" fill="#FFFFFF" />
-        <!-- 臉頰 -->
         <circle cx="58" cy="126" r="8" fill="#FF9E80" opacity="0.55" />
         <circle cx="142" cy="126" r="8" fill="#FF9E80" opacity="0.55" />
-        <!-- 嘴巴 -->
-        <polygon id="owlBeak" points="100,115 90,129 110,129" fill="#FF7043" stroke="#C85028" stroke-width="2.5" stroke-linejoin="round" />
-        <!-- 魔法星星 -->
+        <polygon points="100,115 90,129 110,129" fill="#FF7043" stroke="#C85028" stroke-width="2.5" stroke-linejoin="round" />
         <path d="M162 42 L165 49 L172 52 L165 55 L162 62 L159 55 L152 52 L159 49 Z" fill="#FF8C42" />
       </svg>
     </div>
@@ -427,7 +468,7 @@
 
     <div id="photoPreview" class="photo-preview">
       <img id="photoThumb" alt="作品照片預覽" />
-      <span>已經拍好照片囉，等著一起看！</span>
+      <span>照片準備好囉，一起看看吧！</span>
       <button id="clearPhotoBtn" class="clear-photo-btn" type="button">重拍</button>
     </div>
 
@@ -451,23 +492,24 @@
     <div class="modal">
       <h2 id="settingsTitle">⚙️ 美勞魔法屋設定</h2>
       <p class="hint-text">
-        目前已連線至免輸入後端中繼站（<code>https://kids-art-ai.vercel.app</code>），訪客免填金鑰也能直接使用；若想改用自己的 Gemini API Key，也可在下方填入。
+        預設透過後端中繼站（<code>https://kids-art-ai.vercel.app</code>）免填金鑰使用；若目前額度用完，可改選其他模型或填入自己的 API Key。
       </p>
       <div class="field">
-        <label for="apiKeyInput">Gemini API Key（選填，留空則使用預設後端）</label>
+        <label for="apiKeyInput">Gemini API Key（選填）</label>
         <input id="apiKeyInput" type="password" placeholder="AIza...（可留空）" autocomplete="off" />
       </div>
       <div class="field">
         <label for="modelSelect">Gemini 模型</label>
         <select id="modelSelect">
+          <option value="gemini-2.5-flash">gemini-2.5-flash（建議測試）</option>
           <option value="gemini-3.8-flash">gemini-3.8-flash</option>
-          <option value="gemini-2.5-flash">gemini-2.5-flash</option>
         </select>
       </div>
       <div class="field">
-        <label for="voiceRate">朗讀速度（0.75 ～ 1.15）</label>
+        <label for="voiceRate">朗讀速度（0.7 ～ 1.3）</label>
         <input id="voiceRate" type="number" step="0.05" min="0.7" max="1.3" value="0.95" />
       </div>
+      <div id="diagBox" class="diag-box">最近狀態：尚無錯誤紀錄</div>
       <div class="modal-actions">
         <button id="closeSettingsBtn" class="btn-secondary" type="button">取消</button>
         <button id="saveSettingsBtn" class="btn-primary" type="button">儲存設定</button>
@@ -498,12 +540,14 @@
       rate: "kids_art_voice_rate"
     };
 
+    // 明確狀態機：idle | listening | thinking | speaking
+    let appState = "idle";
+    let sessionActive = false;
+    let resetArmed = false;
+    let resetTimer = null;
+    let restartTimer = null;
     let conversationHistory = [];
     let pendingImageDataUrl = null;
-    let isConversationActive = false;
-    let isRecognizing = false;
-    let isSpeaking = false;
-    let isRequesting = false;
     let recognition = null;
 
     const statusPill = document.getElementById("statusPill");
@@ -524,6 +568,7 @@
     const voiceRateInput = document.getElementById("voiceRate");
     const saveSettingsBtn = document.getElementById("saveSettingsBtn");
     const closeSettingsBtn = document.getElementById("closeSettingsBtn");
+    const diagBox = document.getElementById("diagBox");
     const owlSvg = document.getElementById("owlSvg");
 
     function getApiKey() {
@@ -531,7 +576,7 @@
     }
 
     function getModel() {
-      return localStorage.getItem(STORAGE_KEYS.model) || "gemini-3.8-flash";
+      return localStorage.getItem(STORAGE_KEYS.model) || "gemini-2.5-flash";
     }
 
     function getVoiceRate() {
@@ -539,11 +584,50 @@
       return Number.isFinite(val) ? val : 0.95;
     }
 
-    function setStatus(text, mode = "idle") {
-      statusPill.textContent = text;
-      statusPill.classList.remove("listening", "speaking");
-      if (mode === "listening") statusPill.classList.add("listening");
-      if (mode === "speaking") statusPill.classList.add("speaking");
+    function setDiag(msg) {
+      diagBox.textContent = `最近紀錄：${msg}`;
+    }
+
+    function transitionState(nextState, labelOverride) {
+      appState = nextState;
+      statusPill.classList.remove("listening", "speaking", "thinking");
+      owlSvg.classList.remove("talking", "thinking");
+
+      if (nextState === "listening") {
+        statusPill.textContent = labelOverride || "聽你說喔";
+        statusPill.classList.add("listening");
+      } else if (nextState === "thinking") {
+        statusPill.textContent = labelOverride || "貓頭鷹想一想...";
+        statusPill.classList.add("thinking");
+        owlSvg.classList.add("thinking");
+      } else if (nextState === "speaking") {
+        statusPill.textContent = labelOverride || "貓頭鷹說話中";
+        statusPill.classList.add("speaking");
+        owlSvg.classList.add("talking");
+      } else {
+        statusPill.textContent = labelOverride || "準備好囉";
+      }
+
+      camBtn.disabled = nextState === "thinking";
+      talkBtn.classList.toggle("active", sessionActive);
+      talkBtnLabel.textContent = sessionActive ? "先休息一下" : "開始陪我聊";
+    }
+
+    function disarmReset() {
+      resetArmed = false;
+      resetBtn.classList.remove("confirm-armed");
+      resetBtn.textContent = "🔄 換做別的";
+      if (resetTimer) {
+        clearTimeout(resetTimer);
+        resetTimer = null;
+      }
+    }
+
+    function clearTimers() {
+      if (restartTimer) {
+        clearTimeout(restartTimer);
+        restartTimer = null;
+      }
     }
 
     function renderChoiceCards(cards, scaffoldingType) {
@@ -552,15 +636,12 @@
         choiceCardsEl.classList.remove("show");
         return;
       }
-
       cards.forEach((card) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "choice-card";
         btn.innerHTML = `<span class="choice-emoji">${card.emoji || "✨"}</span><span class="choice-label">${card.label || ""}</span>`;
-        btn.addEventListener("click", () => {
-          sendUserTurn(card.label || card.emoji || "選這個");
-        });
+        btn.addEventListener("click", () => sendUserTurn(card.label || card.emoji || "選這個"));
         choiceCardsEl.appendChild(btn);
       });
       choiceCardsEl.classList.add("show");
@@ -576,99 +657,80 @@
       utter.lang = "zh-TW";
       utter.rate = getVoiceRate();
 
-      utter.onstart = () => {
-        isSpeaking = true;
-        owlSvg.classList.add("talking");
-        setStatus("貓頭鷹說話中", "speaking");
-      };
-
-      utter.onend = () => {
-        isSpeaking = false;
-        owlSvg.classList.remove("talking");
-        setStatus(isConversationActive ? "聽你說喔" : "準備好囉", isConversationActive ? "listening" : "idle");
+      const finish = () => {
+        if (appState === "speaking") {
+          transitionState(sessionActive ? "listening" : "idle");
+        }
         if (onDone) onDone();
       };
 
-      utter.onerror = () => {
-        isSpeaking = false;
-        owlSvg.classList.remove("talking");
-        setStatus(isConversationActive ? "聽你說喔" : "準備好囉", isConversationActive ? "listening" : "idle");
-        if (onDone) onDone();
-      };
-
+      utter.onstart = () => transitionState("speaking");
+      utter.onend = finish;
+      utter.onerror = finish;
       window.speechSynthesis.speak(utter);
     }
 
     function createRecognition() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) return null;
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) return null;
 
-      const rec = new SpeechRecognition();
+      const rec = new SpeechRec();
       rec.lang = "zh-TW";
       rec.interimResults = false;
       rec.continuous = false;
 
       rec.onstart = () => {
-        isRecognizing = true;
-        setStatus("聽你說喔", "listening");
+        if (sessionActive && appState !== "thinking" && appState !== "speaking") {
+          transitionState("listening");
+        }
       };
 
       rec.onresult = (event) => {
-        const transcript = event.results[0][0].transcript.trim();
+        const transcript = event.results?.[0]?.[0]?.transcript?.trim() || "";
         if (transcript) {
           sendUserTurn(transcript);
         }
       };
 
       rec.onerror = (event) => {
-        isRecognizing = false;
         if (event.error !== "no-speech" && event.error !== "aborted") {
-          setStatus("再試一次看看", "idle");
+          setDiag(`語音辨識提示：${event.error}`);
         }
       };
 
       rec.onend = () => {
-        isRecognizing = false;
-        if (isConversationActive && !isSpeaking && !isRequesting) {
-          setTimeout(() => {
-            if (isConversationActive && !isRecognizing && !isSpeaking && !isRequesting) {
+        clearTimers();
+        if (sessionActive && appState === "listening") {
+          restartTimer = setTimeout(() => {
+            if (sessionActive && appState === "listening") {
               try { rec.start(); } catch (_) {}
             }
-          }, 250);
-        } else if (!isConversationActive && !isSpeaking && !isRequesting) {
-          setStatus("準備好囉", "idle");
+          }, 220);
         }
       };
 
       return rec;
     }
 
-    function startListeningLoop() {
+    function startSession() {
+      if (!recognition) recognition = createRecognition();
       if (!recognition) {
-        recognition = createRecognition();
-      }
-      if (!recognition) {
-        speechBubble.textContent = "這台瀏覽器不支援語音辨識，可以按「拍給我看」一起玩喔！";
+        speechBubble.textContent = "這台裝置不支援語音聽寫，可以按「拍給我看」一起玩喔！";
         return;
       }
-      isConversationActive = true;
-      talkBtn.classList.add("active");
-      talkBtnLabel.textContent = "先休息一下";
-      setStatus("聽你說喔", "listening");
-      if (!isRecognizing && !isSpeaking && !isRequesting) {
-        try { recognition.start(); } catch (_) {}
-      }
+      clearTimers();
+      sessionActive = true;
+      transitionState("listening");
+      try { recognition.start(); } catch (_) {}
     }
 
-    function stopListeningLoop() {
-      isConversationActive = false;
-      talkBtn.classList.remove("active");
-      talkBtnLabel.textContent = "開始陪我聊";
-      if (recognition && isRecognizing) {
-        try { recognition.stop(); } catch (_) {}
-      }
-      if (!isSpeaking && !isRequesting) {
-        setStatus("準備好囉", "idle");
+    function stopSession() {
+      clearTimers();
+      sessionActive = false;
+      try { recognition?.stop(); } catch (_) {}
+      window.speechSynthesis?.cancel();
+      if (appState !== "thinking") {
+        transitionState("idle");
       }
     }
 
@@ -683,7 +745,7 @@
         };
       } catch (_) {
         return {
-          spoken_response: cleaned || "哇！你的想法好棒，我們一起試試看吧！",
+          spoken_response: cleaned || "哇！這個想法很有趣，我們一起試試看吧！",
           choice_cards: [],
           scaffolding_type: "open_prompt"
         };
@@ -698,16 +760,11 @@
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
         const res = await fetch(url, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": customKey
-          },
+          headers: { "Content-Type": "application/json", "x-goog-api-key": customKey },
           body: JSON.stringify(payload)
         });
         const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error?.message || "呼叫 Gemini 失敗");
-        }
+        if (!res.ok) throw new Error(data.error?.message || "直連 Gemini 失敗");
         return data;
       }
 
@@ -717,53 +774,36 @@
         body: JSON.stringify({ model, payload })
       });
       const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error?.message || "後端中繼站連線失敗");
-      }
+      if (!res.ok) throw new Error(data.error?.message || "後端中繼站連線失敗");
       return data;
     }
 
     async function sendUserTurn(userText) {
-      if (isRequesting) return;
-      if (recognition && isRecognizing) {
-        try { recognition.stop(); } catch (_) {}
-      }
+      if (appState === "thinking") return;
+      clearTimers();
+      try { recognition?.stop(); } catch (_) {}
+      window.speechSynthesis?.cancel();
 
-      isRequesting = true;
-      setStatus("貓頭鷹想一想...", "idle");
+      transitionState("thinking");
       renderChoiceCards([], "open_prompt");
 
       const parts = [];
-      if (userText) {
-        parts.push({ text: userText });
-      }
+      if (userText) parts.push({ text: userText });
       if (pendingImageDataUrl) {
         const match = pendingImageDataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
         if (match) {
-          parts.push({
-            inlineData: {
-              mimeType: match[1],
-              data: match[2]
-            }
-          });
+          parts.push({ inlineData: { mimeType: match[1], data: match[2] } });
         }
       }
-      if (parts.length === 0) {
-        parts.push({ text: "你看我的作品！" });
-      }
+      if (parts.length === 0) parts.push({ text: "你看我的作品！" });
 
       const userContent = { role: "user", parts };
       const nextHistory = [...conversationHistory, userContent];
 
       const payload = {
-        systemInstruction: {
-          parts: [{ text: SYSTEM_PROMPT }]
-        },
+        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
         contents: nextHistory,
-        generationConfig: {
-          temperature: 0.7,
-          responseMimeType: "application/json"
-        }
+        generationConfig: { temperature: 0.7, responseMimeType: "application/json" }
       };
 
       try {
@@ -779,32 +819,34 @@
         pendingImageDataUrl = null;
         cameraInput.value = "";
         photoPreview.classList.remove("show");
-
         speechBubble.textContent = parsed.spoken_response;
         renderChoiceCards(parsed.choice_cards, parsed.scaffolding_type);
 
-        isRequesting = false;
         speakText(parsed.spoken_response, () => {
-          if (isConversationActive && !isRecognizing) {
+          if (sessionActive && appState === "listening") {
             try { recognition?.start(); } catch (_) {}
           }
         });
       } catch (err) {
-        isRequesting = false;
-        setStatus("有點小狀況", "idle");
-        speechBubble.textContent = `哎呀，剛剛連線有點卡住（${err.message}），再試一次好嗎？`;
+        const rawMsg = err.message || "連線失敗";
+        setDiag(rawMsg);
+        transitionState("idle", "需要幫忙");
+        if (rawMsg.toLowerCase().includes("quota") || rawMsg.includes("429")) {
+          speechBubble.textContent = "今天的魔法能量用完囉！請大人在右上角「⚙️ 設定」換個模型或金鑰再試一次。";
+        } else {
+          speechBubble.textContent = "剛剛網路有點害羞，我們等一下再試一次好嗎？";
+        }
       }
     }
 
     talkBtn.addEventListener("click", () => {
-      if (isConversationActive) {
-        stopListeningLoop();
-      } else {
-        startListeningLoop();
-      }
+      disarmReset();
+      if (sessionActive) stopSession();
+      else startSession();
     });
 
     camBtn.addEventListener("click", () => {
+      disarmReset();
       cameraInput.click();
     });
 
@@ -828,19 +870,26 @@
     });
 
     resetBtn.addEventListener("click", () => {
-      stopListeningLoop();
-      window.speechSynthesis?.cancel();
-      owlSvg.classList.remove("talking");
+      if (!resetArmed) {
+        resetArmed = true;
+        resetBtn.classList.add("confirm-armed");
+        resetBtn.textContent = "再按一次清空";
+        resetTimer = setTimeout(disarmReset, 3500);
+        return;
+      }
+      disarmReset();
+      stopSession();
       conversationHistory = [];
       pendingImageDataUrl = null;
       cameraInput.value = "";
       photoPreview.classList.remove("show");
       renderChoiceCards([], "open_prompt");
-      speechBubble.textContent = "嗨！我們開始新的作品囉～今天想做什麼呢？";
-      setStatus("準備好囉", "idle");
+      speechBubble.textContent = "好喔！我們換一個新作品開始玩～想做什麼呢？";
+      transitionState("idle");
     });
 
     settingsBtn.addEventListener("click", () => {
+      disarmReset();
       apiKeyInput.value = getApiKey();
       modelSelect.value = getModel();
       voiceRateInput.value = getVoiceRate();
@@ -856,7 +905,10 @@
       localStorage.setItem(STORAGE_KEYS.model, modelSelect.value);
       localStorage.setItem(STORAGE_KEYS.rate, voiceRateInput.value);
       settingsModal.classList.remove("show");
-      setStatus("設定已儲存", "idle");
+      transitionState("idle", "設定已儲存");
+      setTimeout(() => {
+        if (appState === "idle") transitionState("idle");
+      }, 1500);
     });
   </script>
 </body>
