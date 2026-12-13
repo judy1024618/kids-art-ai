@@ -39,6 +39,7 @@ body{display:flex;flex-direction:column}
 .choice-cards{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}
 .choice-cards.show{display:grid}
 .choice-card{background:var(--card);border:3px solid var(--accent);border-radius:24px;padding:16px 12px;min-height:96px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 0 #F2C14E;transition:transform .12s ease}
+.choice-card:nth-child(3):last-child{grid-column:1/-1}
 .choice-card:active{transform:translateY(3px);box-shadow:0 3px 0 #F2C14E;background:#FFF9E6}
 .choice-emoji{font-size:clamp(36px,6vw,48px);line-height:1.1}
 .choice-label{font-size:clamp(16px,2.8vw,20px);font-weight:800;color:var(--ink)}
@@ -216,7 +217,7 @@ const SYSTEM_PROMPT = `你是「美勞魔法貓頭鷹」，陪伴 5 到 6 歲大
   "scaffolding_type": "open_prompt",
   "example": null
 }
-scaffolding_type 只能是 "open_prompt"、"two_choices" 或 "show_example" 其中之一。
+scaffolding_type 只能是 "open_prompt"、"two_choices"、"show_example" 或 "material_ideas" 其中之一。
 4. 選項卡片（choice_cards）觸發規則：
 - 只有在幼兒表達「不知道要做什麼」、「卡關/倒塌/黏不住」時，才需要提供 2 張 choice_cards，此時 scaffolding_type 必須標記為 "two_choices"。每張卡片包含 {"emoji": "一個圖示", "label": "3到6個字的簡單選項"}。
 - 若只是一般打招呼、鼓勵或請幼兒描述作品，請將 choice_cards 設為空陣列 []，避免過早限制幼兒的想法。
@@ -238,7 +239,16 @@ scaffolding_type 只能是 "open_prompt"、"two_choices" 或 "show_example" 其�
 14. 範例：
 幼兒說「我不會用毛根做三角形」→ {"spoken_response":"沒關係！你還想用毛根做三角形，還是想換個方法呢？","choice_cards":[{"emoji":"💪","label":"再試一次"},{"emoji":"🔄","label":"換個方法"}],"scaffolding_type":"two_choices","example":null}
 幼兒接著說「再試一次」→ {"spoken_response":"好！看圖，三角形有 3 個角。先用毛根折出第一個角～","choice_cards":[],"scaffolding_type":"show_example","example":{"shape":"triangle"}}
-15. 【多次還是卡住】看對話紀錄，如果同一個問題你已經陪孩子試過 2 次以上，孩子還是說做不到，就溫柔地提議找大人一起看看，語氣是鼓勵而不是放棄，例如「我們一起試了好多次，大人也許有好點子喔！」。這時 scaffolding_type 設為 "two_choices"，choice_cards 固定為 [{"emoji":"🙋","label":"找大人幫忙"},{"emoji":"💪","label":"我再試一次"}]。尊重孩子的選擇：選「找大人幫忙」就鼓勵他告訴大人做到哪裡、卡在哪裡；選「我再試一次」就換一個更小的動作繼續陪他。孩子換了新的問題，或已經成功，次數就重新計算。`;
+15. 【多次還是卡住】看對話紀錄，如果同一個問題你已經陪孩子試過 2 次以上，孩子還是說做不到，就溫柔地提議找大人一起看看，語氣是鼓勵而不是放棄，例如「我們一起試了好多次，大人也許有好點子喔！」。這時 scaffolding_type 設為 "two_choices"，choice_cards 固定為 [{"emoji":"🙋","label":"找大人幫忙"},{"emoji":"💪","label":"我再試一次"}]。尊重孩子的選擇：選「找大人幫忙」就鼓勵他告訴大人做到哪裡、卡在哪裡；選「我再試一次」就換一個更小的動作繼續陪他。孩子換了新的問題，或已經成功，次數就重新計算。
+16. 【開始創作時，先問孩子的想法，不替孩子決定材料】當幼兒說出想做的作品（例如「我想做聖誕樹」），你要：
+(1) 先肯定他的想法，再用一句話問他想用什麼材料或什麼方式來做，例如「哇，聖誕樹！你想用什麼來做呢？」。這一輪 scaffolding_type 設為 "open_prompt"，choice_cards 設為 []，example 設為 null。這一輪絕對不要建議任何材料、顏色或做法，也不要說「我們可以用…來做」。
+(2) 幼兒說出材料或做法（例如「紙」「黏土」「瓶蓋」「畫的」）→ 完全照他的選擇走，鼓勵他開始，一次只給一個最小的動作；不要替他換材料。
+(3) 幼兒一開始就把材料說出來了（例如「我想用黏土做聖誕樹」）→ 不用再問材料，直接進到(2)。
+(4) 幼兒說「不知道」「不曉得用什麼」或答非所問 → 這時才給建議：scaffolding_type 設為 "material_ideas"，choice_cards 給 3 到 4 張，每張 {"emoji":"材料圖示","label":"材料名稱，2到4個字"}，是適合這個作品、幼兒容易拿到的材料（例如彩色紙、黏土、瓶蓋、紙盒），並說「你覺得哪一個好玩？也可以想想別的喔！」。幼兒點選後就用他選的材料。
+(5) 幼兒拍照給你看作品時，不適用這一條。
+範例：
+幼兒說「我想做聖誕樹」→ {"spoken_response":"哇，聖誕樹！你想用什麼來做呢？","choice_cards":[],"scaffolding_type":"open_prompt","example":null}
+幼兒接著說「不知道」→ {"spoken_response":"沒關係！看看這些，哪一個你覺得好玩？也可以想想別的喔！","choice_cards":[{"emoji":"📄","label":"彩色紙"},{"emoji":"🟤","label":"黏土"},{"emoji":"🥤","label":"瓶蓋"},{"emoji":"📦","label":"紙盒"}],"scaffolding_type":"material_ideas","example":null}`;
 
 const SAFETY_SETTINGS = [
   "HARM_CATEGORY_HARASSMENT",
@@ -336,11 +346,11 @@ function resumeListening() {
 
 function renderChoiceCards(cards, scaffoldingType) {
   choiceCardsEl.innerHTML = "";
-  if (scaffoldingType !== "two_choices" || !Array.isArray(cards) || cards.length !== 2) {
+  if (!["two_choices", "material_ideas"].includes(scaffoldingType) || !Array.isArray(cards) || cards.length < 2) {
     choiceCardsEl.classList.remove("show");
     return;
   }
-  cards.forEach((card) => {
+  cards.slice(0, 4).forEach((card) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "choice-card";
