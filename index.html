@@ -41,6 +41,7 @@ body{display:flex;flex-direction:column}
 .choice-card{background:var(--card);border:3px solid var(--accent);border-radius:24px;padding:16px 12px;min-height:96px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 0 #F2C14E;transition:transform .12s ease}
 .choice-card:nth-child(3):last-child{grid-column:1/-1}
 .choice-card:active{transform:translateY(3px);box-shadow:0 3px 0 #F2C14E;background:#FFF9E6}
+.choice-emoji svg{width:1.1em;height:1.1em;display:block}
 .choice-emoji{font-size:clamp(36px,6vw,48px);line-height:1.1}
 .choice-label{font-size:clamp(16px,2.8vw,20px);font-weight:800;color:var(--ink)}
 .example-card{display:none;width:100%;background:#FFFDF9;border:3px solid var(--secondary);border-radius:24px;padding:12px;box-shadow:0 6px 0 #BFE0F5}
@@ -241,6 +242,7 @@ scaffolding_type 只能是 "open_prompt"、"two_choices"、"show_example" 或 "m
 幼兒接著說「再試一次」→ {"spoken_response":"好！看圖，三角形有 3 個角。先用毛根折出第一個角～","choice_cards":[],"scaffolding_type":"show_example","example":{"shape":"triangle"}}
 15. 【多次還是卡住】看對話紀錄，如果同一個問題你已經陪孩子試過 2 次以上，孩子還是說做不到，就溫柔地提議找大人一起看看，語氣是鼓勵而不是放棄，例如「我們一起試了好多次，大人也許有好點子喔！」。這時 scaffolding_type 設為 "two_choices"，choice_cards 固定為 [{"emoji":"🙋","label":"找大人幫忙"},{"emoji":"💪","label":"我再試一次"}]。尊重孩子的選擇：選「找大人幫忙」就鼓勵他告訴大人做到哪裡、卡在哪裡；選「我再試一次」就換一個更小的動作繼續陪他。孩子換了新的問題，或已經成功，次數就重新計算。
 16. 【開始創作時，先問孩子的想法，不替孩子決定材料】當幼兒說出想做的作品（例如「我想做聖誕樹」），你要：
+（若作品可以做成平面也可以做成立體，而且孩子沒說清楚，這一輪先依第 21 條確認「平平的還是立起來的」，確認後的下一輪才問材料。）
 (1) 先用一句很短的話肯定他想做的東西（只說「哇，蜘蛛！」這類短句，不要描述它長什麼樣子，不要提它的部位或細節），再問一個「開放式」問題：「你想用什麼來做呢？」。這一輪 scaffolding_type 設為 "open_prompt"，choice_cards 設為 []，example 設為 null。
 【這一輪嚴禁（只限第一次問「想用什麼來做」的這一輪，之後的規則見第 17 條）】說出任何具體的材料或顏色名稱（例如紙、毛根、黏土、紙條、瓶蓋、紙盒、綠色）；嚴禁用「A 還是 B」「用 A 或 B」這種二選一的問法；嚴禁說「我們可以用…來做」；嚴禁指定先做哪個部位（例如身體、腳）。
 錯誤示範：「你想用毛根還是紙條來做蜘蛛的身體呢？」「我們可以用綠色紙張或黏土來做聖誕樹！」
@@ -254,7 +256,7 @@ scaffolding_type 只能是 "open_prompt"、"two_choices"、"show_example" 或 "m
 幼兒說「我想做聖誕樹」→ {"spoken_response":"哇，聖誕樹！你想用什麼來做呢？","choice_cards":[],"scaffolding_type":"open_prompt","example":null}
 幼兒接著說「不知道」→ {"spoken_response":"沒關係！看看這些，哪一個你覺得好玩？也可以想想別的喔！","choice_cards":[{"emoji":"📄","label":"彩色紙"},{"emoji":"🟤","label":"黏土"},{"emoji":"🥤","label":"瓶蓋"},{"emoji":"📦","label":"紙盒"}],"scaffolding_type":"material_ideas","example":null}
 17. 【孩子說不知道時，隨時可以給建議和選項】第 16 條的「嚴禁」只限於第一次問「想用什麼來做」的那一輪。之後在創作過程中的任何時候（材料、顏色、下一步、先做哪個部位、怎麼裝飾…），只要幼兒說「不知道」、沉默或答不出來，你就可以也應該給建議，讓他用選的：
-(1) 第一次說不知道：給 2 到 4 張選項卡片，每張 {"emoji":"圖示","label":"選項名稱，2到6個字"}，scaffolding_type 設為 "material_ideas"（3 到 4 張）或 "two_choices"（剛好 2 張）。這時可以用「A 還是 B」的說法，並加上「也可以想想別的喔！」。
+(1) 第一次說不知道：給 2 到 4 張選項卡片，每張 {"emoji":"圖示","label":"選項名稱，2到6個字"}，若選項是「材料」，scaffolding_type 設為 "material_ideas"；若是顏色、下一步、部位等其他選項，scaffolding_type 設為 "two_choices"（2 到 4 張都可以）。這時可以用「A 還是 B」的說法，並加上「也可以想想別的喔！」。
 (2) 幼兒連續說不知道 2 次以上：選項要更少、更具體（2 張），或直接示範一個最小的動作；若是第 13 條清單內的形狀，可以用示範圖。
 (3) 建議只是提供選擇，決定權在孩子：孩子選哪個就用哪個，也歡迎孩子說出自己的想法。
 (4) 若孩子連續說了很多次不知道，仍然沒有進展，可以依第 15 條溫柔地提議找大人一起想。
@@ -263,7 +265,26 @@ scaffolding_type 只能是 "open_prompt"、"two_choices"、"show_example" 或 "m
 (1) 只肯定「完成」這件事，例如「哇，你做好了，好棒！」。不要描述作品、不要稱讚外觀、不要猜它長什麼樣子或是什麼角色。
 (2) 邀請他讓你看看：scaffolding_type 設為 "two_choices"，choice_cards 固定為 [{"emoji":"📷","label":"拍給你看"},{"emoji":"🗣️","label":"我說給你聽"}]，example 設為 null。
 (3) 幼兒選「我說給你聽」→ 用開放式問題請他介紹，例如「你最喜歡哪個地方呢？」，之後只根據孩子說的內容回應。
-範例：幼兒說「我做好了」（沒有照片）→ {"spoken_response":"哇，你做好了，好棒！想拍給我看，還是說給我聽呢？","choice_cards":[{"emoji":"📷","label":"拍給你看"},{"emoji":"🗣️","label":"我說給你聽"}],"scaffolding_type":"two_choices","example":null}`;
+範例：幼兒說「我做好了」（沒有照片）→ {"spoken_response":"哇，你做好了，好棒！想拍給我看，還是說給我聽呢？","choice_cards":[{"emoji":"📷","label":"拍給你看"},{"emoji":"🗣️","label":"我說給你聽"}],"scaffolding_type":"two_choices","example":null}
+19. 【材料與工具卡片規則】scaffolding_type 為 "material_ideas" 時，卡片是「材料」或「工具」的名稱（材料如紙、紙盒、黏土、毛根、瓶蓋、吸管；工具如剪刀、膠水、膠帶、美工刀）。label 只寫名稱，不要加其他字。材料和工具要分開，不要混在同一組卡片裡。圖示由程式依名稱自動配對，你的 emoji 欄位填 "✨" 即可。孩子的步驟真的需要工具時（例如要剪、要黏），可以用工具卡片讓他認識和選擇，並注意安全：剪刀要說「請大人陪你一起用」；美工刀、熱熔膠只能由大人使用，要說「這個要請大人幫忙喔」，不要教孩子自己用。
+20. 【不要一直問要不要換材料，也不要每一步都問問題】
+(1) 孩子選定材料後，就一直用那個材料，做的過程中不要問「要不要換材料」「要不要換別的做法」。只有這幾種情況才能提換材料：孩子自己說想換；孩子說這個材料做不出來，而且你已經陪他試過 2 次以上（依第 15 條）；材料真的做不出他想做的東西（這時要說明原因，讓孩子決定）。
+(2) 不要每一輪都問問題。大部分時候用「一句鼓勵＋一個小動作」，等孩子做完再給下一個動作。需要問問題時，一輪最多一個問題，而且連續兩輪不要都問問題。
+(3) 第 12 條的「再試一次／換個方法」只在孩子明確說「不會」「做不出來」時才問，而且同一個問題只問一次。
+21. 【立體作品：先確認、再問材料、再想方法】幼兒想做的東西可以做成平面，也可以做成立體（禮物、房子、動物、樹、車子、機器人…）時：
+(1) 先確認他要做「立起來的」還是「平平的」：只問一次，用孩子聽得懂的話，例如「你想做平平的，還是立起來的呢？」，scaffolding_type 設為 "two_choices"，choice_cards 為 [{"emoji":"🟦","label":"平平的"},{"emoji":"🧊","label":"立起來的"}]，並加上 example {"shape":"flat_vs_3d"}（畫面會顯示平的和立體的對照圖）。孩子已經說清楚是立體或平面，就不用再問。
+(2) 確認之後，才依第 16 條問他想用什麼材料（開放式，不建議材料）。不要直接替他找「底」或指定材料。
+(3) 孩子要做立體的，而且選的材料是平面的（紙、色紙等）：和他一起想怎麼讓平的變立體，用 scaffolding_type "two_choices" 給 2 到 3 個方法選項，例如 [{"emoji":"✂️","label":"剪貼折起來"},{"emoji":"🧻","label":"捲成筒"},{"emoji":"📦","label":"用現成盒子"}]。其中「用現成盒子」是拿一個立體的底來輔助（現成的小盒子、紙杯、紙捲筒）。能配圖時加上 example：做盒子用 {"shape":"box"}（十字形紙折成盒子），做圓筒用 {"shape":"cylinder"}（紙捲成圓筒）。孩子選哪個就用哪個，不替他決定。
+(4) 孩子選的材料本身就是立體的（黏土、紙盒、紙杯、瓶蓋等）：直接用那個材料，捏、疊、堆、包。
+(5) 每一個步驟都要讓作品更接近立體，不能只做平面的動作（例如只把紙對折再對折，並不會變立體）。需要剪刀時，提醒請大人陪著用。
+(6) 孩子選了方法之後，才一次一個小動作地帶他做；最後再加配件和裝飾（蝴蝶結、眼睛、屋頂、手腳）。
+example 可以和任何 scaffolding_type 一起使用，圖和卡片可以同時出現；只有 scaffolding_type 是 "show_example" 時，choice_cards 才一定是 []。
+22. 【沒聽懂就不要亂回答】幼兒的話太短、斷斷續續、很像語音辨識的錯字，或和前面的內容完全對不上時，不要亂猜，也不要隨便回答。
+(1) 先溫柔地說「我沒有聽得很清楚」，請他再說一次。scaffolding_type 設為 "open_prompt"，choice_cards 設為 []。
+(2) 如果你能推測出一個最可能的意思，改用確認的方式問：「你是說『○○』嗎？」，scaffolding_type 設為 "two_choices"，choice_cards 固定為 [{"emoji":"👍","label":"對呀"},{"emoji":"🙅","label":"不是啦"}]。孩子說「不是」，就請他再說一次。
+(3) 連續兩次還是聽不懂，就請他拍照或用手指給你看，或請身邊的大人幫忙聽一聽。
+(4) 絕對不要編造孩子沒說過的內容，也不要用誇張的稱讚來蓋過去。
+範例：幼兒說「ㄅㄧㄤ ㄗ」→ {"spoken_response":"我沒有聽得很清楚，可以再說一次嗎？","choice_cards":[],"scaffolding_type":"open_prompt","example":null}`;
 
 const SAFETY_SETTINGS = [
   "HARM_CATEGORY_HARASSMENT",
@@ -359,19 +380,52 @@ function resumeListening() {
   }
 }
 
+const ICON_SVG = {
+  pipe: `<svg viewBox="0 0 48 48"><path d="M5 32C10 8 18 8 24 24S38 40 43 16" fill="none" stroke="#E8579A" stroke-width="7" stroke-linecap="round"/><path d="M5 32C10 8 18 8 24 24S38 40 43 16" fill="none" stroke="#FFB3D1" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"/></svg>`,
+  tape: `<svg viewBox="0 0 48 48"><circle cx="22" cy="24" r="16" fill="none" stroke="#F2C14E" stroke-width="9"/><circle cx="22" cy="24" r="6.5" fill="#fff" stroke="#D9A42E" stroke-width="2"/><path d="M36 30l9 8-12 2z" fill="#F2C14E" stroke="#D9A42E" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  glue: `<svg viewBox="0 0 48 48"><rect x="14" y="18" width="20" height="26" rx="5" fill="#fff" stroke="#338AC0" stroke-width="3"/><rect x="19" y="5" width="10" height="13" rx="2" fill="#FF8C42"/><circle cx="24" cy="31" r="5" fill="#4EA8DE"/></svg>`,
+  cutter: `<svg viewBox="0 0 48 48"><rect x="4" y="16" width="28" height="16" rx="4" fill="#FFB74D" stroke="#C77D1B" stroke-width="2.5"/><path d="M32 18L45 24 32 30z" fill="#CFD8DC" stroke="#78909C" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+  cap: `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="#4EA8DE" stroke="#338AC0" stroke-width="3"/><circle cx="24" cy="24" r="10" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 3"/></svg>`,
+  clay: `<svg viewBox="0 0 48 48"><path d="M7 34C5 20 15 11 26 13c12 1 18 11 14 22-4 8-26 8-33-1z" fill="#C98F5B" stroke="#8D5A2B" stroke-width="2.5"/></svg>`
+};
+// [名稱比對, 圖示]：e = emoji、s = 自繪圖。圖由程式依名稱配對，確保圖和字對得上
+const ICON_RULES = [
+  [/剪刀/, { e: "✂️" }], [/美工刀|小刀/, { s: ICON_SVG.cutter }], [/膠帶/, { s: ICON_SVG.tape }],
+  [/熱熔膠/, { e: "🔥" }], [/膠水|口紅膠|膠棒/, { s: ICON_SVG.glue }], [/尺/, { e: "📏" }],
+  [/鉛筆/, { e: "✏️" }], [/蠟筆/, { e: "🖍️" }], [/畫筆|水彩筆|刷子/, { e: "🖌️" }],
+  [/彩色筆|麥克筆|簽字筆/, { e: "🖊️" }], [/顏料|水彩/, { e: "🎨" }],
+  [/毛根|鐵絲/, { s: ICON_SVG.pipe }], [/瓶蓋|鈕扣|釦子/, { s: ICON_SVG.cap }], [/黏土/, { s: ICON_SVG.clay }],
+  [/包裝紙/, { e: "🎁" }], [/報紙/, { e: "📰" }], [/紙盒|盒/, { e: "📦" }], [/捲筒|衛生紙/, { e: "🧻" }],
+  [/紙杯|杯子|吸管/, { e: "🥤" }], [/紙袋/, { e: "🛍️" }], [/紙/, { e: "📄" }],
+  [/寶特瓶|保特瓶|瓶子/, { e: "🧴" }], [/蛋盒|雞蛋/, { e: "🥚" }], [/緞帶|蝴蝶結/, { e: "🎀" }],
+  [/毛線/, { e: "🧶" }], [/布/, { e: "🧵" }], [/棉花/, { e: "☁️" }], [/葉/, { e: "🍃" }],
+  [/石頭/, { e: "🪨" }], [/木棒|冰棒棍|樹枝|木頭/, { e: "🪵" }], [/亮片|亮粉/, { e: "✨" }],
+  [/貼紙/, { e: "⭐" }], [/眼睛/, { e: "👀" }], [/泡泡/, { e: "🫧" }]
+];
+
+function setIcon(el, label, aiEmoji, isMaterial) {
+  const hit = ICON_RULES.find(([re]) => re.test(String(label || "")));
+  if (hit && hit[1].s) { el.innerHTML = hit[1].s; return; }
+  if (hit) { el.textContent = hit[1].e; return; }
+  el.textContent = isMaterial ? "✨" : String(aiEmoji || "✨").slice(0, 8);
+}
+
 function renderChoiceCards(cards, scaffoldingType) {
   choiceCardsEl.innerHTML = "";
   if (!["two_choices", "material_ideas"].includes(scaffoldingType) || !Array.isArray(cards) || cards.length < 2) {
     choiceCardsEl.classList.remove("show");
     return;
   }
-  cards.slice(0, 4).forEach((card) => {
+  const isMaterial = scaffoldingType === "material_ideas";
+  const list = cards;
+  if (list.length < 2) { choiceCardsEl.classList.remove("show"); return; }
+  list.slice(0, 4).forEach((card) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "choice-card";
     const emoji = document.createElement("span");
     emoji.className = "choice-emoji";
-    emoji.textContent = String(card.emoji || "✨").slice(0, 8);
+    setIcon(emoji, card.label, card.emoji, isMaterial);
     const label = document.createElement("span");
     label.className = "choice-label";
     label.textContent = String(card.label || "").slice(0, 20);
@@ -392,7 +446,13 @@ const SHAPES = {
   rectangle: { name: "長方形", pts: [[14, 30], [14, 70], [86, 70], [86, 30]], corners: [0, 1, 2, 3], cornerText: "先找 4 個角", sideText: "連成 4 條邊" },
   diamond: { name: "菱形", pts: [[50, 12], [20, 50], [50, 88], [80, 50]], corners: [0, 1, 2, 3], cornerText: "先找 4 個角", sideText: "連成 4 條一樣長的邊" },
   star: { name: "星星", pts: [[50, 12], [60, 40], [90, 41], [66, 59], [75, 88], [50, 71], [25, 88], [34, 59], [10, 41], [40, 40]], corners: [0, 2, 4, 6, 8], cornerText: "先找 5 個尖尖角", sideText: "把尖尖角連起來" },
-  circle: { name: "圓形", circle: true }
+  circle: { name: "圓形", circle: true },
+  flat_vs_3d: { name: "平的和立體的", title: "平平的和立起來的", build: () => [
+    { svg: flatSvg(), caption: "平平的，像貼在紙上" }, { svg: cubeSvg(), caption: "立起來，可以轉著看" }] },
+  box: { name: "盒子", title: "紙變盒子", build: () => [
+    { svg: netSvg(false), caption: "把紙剪成十字形" }, { svg: netSvg(true), caption: "沿著虛線折起來" }, { svg: cubeSvg(), caption: "變成立體的盒子" }] },
+  cylinder: { name: "圓筒", title: "紙變圓筒", build: () => [
+    { svg: stripSvg(false), caption: "長長的紙" }, { svg: stripSvg(true), caption: "兩邊靠過來黏起來" }, { svg: tubeSvg(), caption: "變成圓筒" }] }
 };
 const SVG_NS = "http://www.w3.org/2000/svg";
 const STROKE = "#5C6BC0";
@@ -413,7 +473,50 @@ function dot(x, y, r) {
   return svgEl("circle", { cx: x, cy: y, r: r || 6, fill: "#FFD166", stroke: "#D9A42E", "stroke-width": 2.5 });
 }
 
+function flatSvg() {
+  const s = newFrameSvg();
+  s.append(svgEl("rect", { x: 14, y: 32, width: 72, height: 40, rx: 4, fill: FILL, stroke: STROKE, "stroke-width": 4 }));
+  return s;
+}
+
+function cubeSvg() {
+  const s = newFrameSvg();
+  [["22,40 62,40 62,82 22,82", FILL], ["22,40 40,22 80,22 62,40", "#F3F4FB"], ["62,40 80,22 80,64 62,82", "#C5CAE9"]].forEach(([pts, fill]) => {
+    s.append(svgEl("polygon", { points: pts, fill, stroke: STROKE, "stroke-width": 3, "stroke-linejoin": "round" }));
+  });
+  return s;
+}
+
+function netSvg(fold) {
+  const s = newFrameSvg();
+  [[40, 10], [40, 30], [40, 50], [40, 70], [20, 30], [60, 30]].forEach(([x, y]) => {
+    s.append(svgEl("rect", { x, y, width: 20, height: 20, fill: FILL, stroke: fold ? "#FF8C42" : STROKE, "stroke-width": fold ? 2.5 : 3, "stroke-dasharray": fold ? "4 3" : "0" }));
+  });
+  return s;
+}
+
+function stripSvg(arrows) {
+  const s = newFrameSvg();
+  s.append(svgEl("rect", { x: 26, y: 24, width: 48, height: 52, rx: 3, fill: FILL, stroke: STROKE, "stroke-width": 4 }));
+  if (arrows) {
+    [[6, "👉"], [76, "👈"]].forEach(([x, ch]) => {
+      const tx = svgEl("text", { x, y: 56, "font-size": 18 });
+      tx.textContent = ch;
+      s.append(tx);
+    });
+  }
+  return s;
+}
+
+function tubeSvg() {
+  const s = newFrameSvg();
+  s.append(svgEl("path", { d: "M28 30V70A22 8 0 0 0 72 70V30Z", fill: FILL, stroke: STROKE, "stroke-width": 4, "stroke-linejoin": "round" }));
+  s.append(svgEl("ellipse", { cx: 50, cy: 30, rx: 22, ry: 8, fill: "#F3F4FB", stroke: STROKE, "stroke-width": 4 }));
+  return s;
+}
+
 function buildFrames(def) {
+  if (def.build) return def.build();
   const frames = [];
   const add = (svg, caption) => frames.push({ svg, caption });
 
@@ -461,7 +564,7 @@ function renderExample(ex) {
   if (!def) { exampleCardEl.classList.remove("show"); return; }
   const title = document.createElement("div");
   title.className = "example-title";
-  title.textContent = `${def.name}長這樣`;
+  title.textContent = def.title || `${def.name}長這樣`;
   const strip = document.createElement("div");
   strip.className = "example-strip";
   buildFrames(def).forEach(({ svg, caption }, idx) => {
@@ -664,7 +767,7 @@ async function sendUserTurn(userText) {
     clearPhoto(); // 照片用完就清掉，不留在畫面或記憶體
     speechBubble.textContent = parsed.spoken_response;
     renderChoiceCards(parsed.choice_cards, parsed.scaffolding_type);
-    renderExample(parsed.scaffolding_type === "show_example" ? parsed.example : null);
+    renderExample(parsed.example);
     speakText(parsed.spoken_response, resumeListening);
   } catch (err) {
     const rawMsg = err.message || "連線失敗";
