@@ -257,7 +257,13 @@ scaffolding_type 只能是 "open_prompt"、"two_choices"、"show_example" 或 "m
 (1) 第一次說不知道：給 2 到 4 張選項卡片，每張 {"emoji":"圖示","label":"選項名稱，2到6個字"}，scaffolding_type 設為 "material_ideas"（3 到 4 張）或 "two_choices"（剛好 2 張）。這時可以用「A 還是 B」的說法，並加上「也可以想想別的喔！」。
 (2) 幼兒連續說不知道 2 次以上：選項要更少、更具體（2 張），或直接示範一個最小的動作；若是第 13 條清單內的形狀，可以用示範圖。
 (3) 建議只是提供選擇，決定權在孩子：孩子選哪個就用哪個，也歡迎孩子說出自己的想法。
-(4) 若孩子連續說了很多次不知道，仍然沒有進展，可以依第 15 條溫柔地提議找大人一起想。`;
+(4) 若孩子連續說了很多次不知道，仍然沒有進展，可以依第 15 條溫柔地提議找大人一起想。
+18. 【沒有照片，就不要假裝看到作品】只有這一輪訊息真的附有照片時，你才能評論作品的樣子。通則：你只能根據照片裡真的看到的，或孩子親口說的內容來回應，不可以編造作品的細節，也不可以把之前聊過的內容當成「已經看到了」。
+幼兒說「我做好了」「我完成了」但這一輪沒有照片時：
+(1) 只肯定「完成」這件事，例如「哇，你做好了，好棒！」。不要描述作品、不要稱讚外觀、不要猜它長什麼樣子或是什麼角色。
+(2) 邀請他讓你看看：scaffolding_type 設為 "two_choices"，choice_cards 固定為 [{"emoji":"📷","label":"拍給你看"},{"emoji":"🗣️","label":"我說給你聽"}]，example 設為 null。
+(3) 幼兒選「我說給你聽」→ 用開放式問題請他介紹，例如「你最喜歡哪個地方呢？」，之後只根據孩子說的內容回應。
+範例：幼兒說「我做好了」（沒有照片）→ {"spoken_response":"哇，你做好了，好棒！想拍給我看，還是說給我聽呢？","choice_cards":[{"emoji":"📷","label":"拍給你看"},{"emoji":"🗣️","label":"我說給你聽"}],"scaffolding_type":"two_choices","example":null}`;
 
 const SAFETY_SETTINGS = [
   "HARM_CATEGORY_HARASSMENT",
@@ -370,7 +376,10 @@ function renderChoiceCards(cards, scaffoldingType) {
     label.className = "choice-label";
     label.textContent = String(card.label || "").slice(0, 20);
     btn.append(emoji, label);
-    btn.addEventListener("click", () => sendUserTurn(card.label || card.emoji || "選這個"));
+    btn.addEventListener("click", () => {
+      if (card.label === "拍給你看") { camBtn.click(); return; }
+      sendUserTurn(card.label || card.emoji || "選這個");
+    });
     choiceCardsEl.appendChild(btn);
   });
   choiceCardsEl.classList.add("show");
